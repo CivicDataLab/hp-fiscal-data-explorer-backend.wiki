@@ -16,3 +16,9 @@
     - [Defining the mergeability of PRs](https://help.github.com/en/articles/defining-the-mergeability-of-pull-requests)
 
 - Branches should be created with respect to issues with the name convention as: `<feature_name-#issue_number> e.g. scraper-#1.`
+
+### Code standards
+
+- We follow [pep-8](https://pep8.org/) for Python.
+- We are using [pylint](https://www.pylint.org/) for code linting and this is integrated in the CI pipeline.
+- Any PR that needs to be merged must get a score > 8 to be passed from CI pipeline.
