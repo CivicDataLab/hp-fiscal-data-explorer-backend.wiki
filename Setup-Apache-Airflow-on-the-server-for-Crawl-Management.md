@@ -75,7 +75,7 @@
         airflow webserver -p 8080
         airflow scheduler
 
-### Run Airflow with systemd
+### Run Airflow with systemd ([docs](https://airflow.apache.org/howto/run-with-systemd.html#running-airflow-with-systemd))
 
 * Create a `service unit` for webserver in `/etc/systemd/system` with the name `airflow-webserver.service` and put following content:
 
