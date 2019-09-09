@@ -74,3 +74,62 @@
 
         airflow webserver -p 8080
         airflow scheduler
+
+### Run Airflow with systemd
+
+* Create a `service unit` for webserver in `/etc/systemd/system` with the name `airflow-webserver.service` and put following content:
+
+        [Unit]
+        Description=Airflow webserver daemon
+        After=network.target postgresql.service mysql.service redis.service rabbitmq-server.service
+        Wants=postgresql.service mysql.service redis.service rabbitmq-server.service
+
+        [Service]
+        Environment="PATH=/path/to/home/.local/share/virtualenvs/<venv_name>/bin/:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+        Environment="AIRFLOW_HOME=/path/to/hp-fiscal-data-explorer/airflow"
+        User=<user>
+        Group=<group>
+        WorkingDirectory=/path/to/hp-fiscal-data-explorer/scraper
+        Type=simple
+        ExecStart=/usr/local/bin/pipenv run airflow webserver -p 8080
+        Restart=on-failure
+        RestartSec=5s
+        PrivateTmp=true
+
+        [Install]
+        WantedBy=multi-user.target
+
+* Create a `service unit` for scheduler in `/etc/systemd/system` with the name `airflow-scheduler.service` and put following content:
+
+        [Unit]
+        Description=Airflow scheduler daemon
+        After=network.target postgresql.service mysql.service redis.service rabbitmq-server.service
+        Wants=postgresql.service mysql.service redis.service rabbitmq-server.service
+
+        [Service]
+        Environment="PATH=/path/to/home/.local/share/virtualenvs/<venv_name>/bin/:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+        Environment="AIRFLOW_HOME=/path/to/hp-fiscal-data-explorer/airflow"
+        User=<user>
+        Group=<group>
+        WorkingDirectory=/path/to/hp-fiscal-data-explorer/scraper
+        Type=simple
+        ExecStart=/usr/local/bin/pipenv run airflow scheduler
+        Restart=always
+        RestartSec=5s
+
+        [Install]
+        WantedBy=multi-user.target
+
+* Enable both services
+
+        sudo systemctl enable airflow-webserver.service
+        sudo systemctl enable airflow-scheduler.service
+
+* Start the services
+
+        sudo systemctl start airflow-webserver.service
+        sudo systemctl start airflow-scheduler.service
+
+**NOTE**: Whenver you make changes to the `service units`, make sure to reload the systemd daemon by
+
+    sudo systemctl daemon-reload
