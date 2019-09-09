@@ -21,7 +21,7 @@
 
         sudo apt-get install postgresql postgresql-contrib
         sudo systemctl start postgresql
-        sudo -u postgres createuser --interactive (Enter No for the subsequent questions after the name and password).
+        sudo -u postgres createuser --interactive -P (Enter No for the subsequent questions after the name and password).
         sudo -u postgres createdb --owner <user_you_created_above> <db_name>
 
 ### Configuration
