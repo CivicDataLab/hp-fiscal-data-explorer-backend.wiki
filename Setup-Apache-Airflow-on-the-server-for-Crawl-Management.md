@@ -26,7 +26,7 @@
 
 ### Configuration
 
-* Setup airflow configuration
+* Setup airflow configuration in `/path/to/hp-fiscal-data-explorer/airflow/airflow.cfg`.
 
         echo AIRFLOW_HOME=../airflow > .env
         pipenv shell
