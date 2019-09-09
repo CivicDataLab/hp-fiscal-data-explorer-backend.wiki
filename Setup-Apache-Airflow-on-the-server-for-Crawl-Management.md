@@ -26,13 +26,14 @@
 
 ### Configuration
 
-* Setup airflow configuration in `/path/to/hp-fiscal-data-explorer/airflow/airflow.cfg`.
+* Setup airflow configuration
 
+        cd scraper
         echo AIRFLOW_HOME=../airflow > .env
         pipenv shell
         airflow initdb
 
-* Update configuration
+* Update configuration in `/path/to/hp-fiscal-data-explorer/airflow/airflow.cfg`.
 
         dags_folder = /path/to/hp-fiscal-data-explorer/scheduler/tasks
         base_log_folder = /path/to/hp-fiscal-data-explorer/scheduler/logs
