@@ -75,7 +75,9 @@
         airflow webserver -p 8080
         airflow scheduler
 
-### Run Airflow with systemd ([docs](https://airflow.apache.org/howto/run-with-systemd.html#running-airflow-with-systemd))
+### Run Airflow with systemd
+
+Ref: [Running Airflow with systemd](https://airflow.apache.org/howto/run-with-systemd.html#running-airflow-with-systemd)
 
 * Create a `service unit` for webserver in `/etc/systemd/system` with the name `airflow-webserver.service` and put following content:
 
@@ -133,3 +135,35 @@
 **NOTE**: Whenver you make changes to the `service units`, make sure to reload the systemd daemon by
 
     sudo systemctl daemon-reload
+
+### Run Airflow behind a reverse proxy
+
+Ref: [Running Airflow behind a reverse proxy](https://airflow.apache.org/howto/run-behind-proxy.html#running-airflow-behind-a-reverse-proxy)
+
+* Create an nginx configuration for airflow in `/etc/nginx/sites-available/airflow` and put the following content:
+
+        server {
+          listen 80;
+          server_name <server_name>;
+
+          location /myorg/airflow/ {
+              proxy_pass http://localhost:8080;
+              proxy_set_header Host $host;
+              proxy_redirect off;
+              proxy_http_version 1.1;
+              proxy_set_header Upgrade $http_upgrade;
+              proxy_set_header Connection "upgrade";
+           }
+        }
+
+* Check the configuration, it should return `OK`.
+
+        sudo nginx -t
+
+* Create a symlink for this
+
+        sudo ln -s /etc/nginx/sites-available/airflow /etc/nginx/sites-enabled
+
+* Restart nginx
+
+        sudo systemctl restart nginx.service
