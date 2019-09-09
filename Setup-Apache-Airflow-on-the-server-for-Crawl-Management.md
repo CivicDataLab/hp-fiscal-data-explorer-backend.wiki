@@ -76,6 +76,9 @@
         airflow webserver -p 8080
         airflow scheduler
 
+You can now navigate to `localhost:8080` and see the airflow dashboard.
+To run the DAGs that you have already created, just toggle the DAG switch to `On` and it will start scheduling the tasks.
+
 ### Run Airflow with systemd
 
 Ref: [Running Airflow with systemd](https://airflow.apache.org/howto/run-with-systemd.html#running-airflow-with-systemd)
