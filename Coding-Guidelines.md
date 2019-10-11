@@ -22,3 +22,12 @@
 - We follow [pep-8](https://pep8.org/) for Python.
 - We are using [pylint](https://www.pylint.org/) for code linting and this is integrated in the CI pipeline.
 - Any PR that needs to be merged must get a score > 8 to be passed from CI pipeline.
+
+### Labels in Github
+
+We have some handful of labels to use, few of them we recommend using regularly like: `wip`, `needs-review`, `bug`, `enhancement` etc.
+
+**When to use which label?**
+
+* PRs should generally have process specific labels. e.g. when you are working on it, it should have a `wip` label and once work is finished, the `wip` should be removed and they should have a `needs-review` label until the final merge. After the `merge` we should get rid of all the `wip` and `needs-review`.
+* Issues could have more intent specific label, like `bug`, `enhancement`, `documentation` etc.
